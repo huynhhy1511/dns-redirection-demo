@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNS HIJACKING SIMULATION — Educational Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Top Educational Notice Banner -->
+    <div class="edu-banner" role="note">
+      <span class="edu-badge">EDUCATIONAL LAB</span>
+      <p>
+        Đây là <strong>trang mô phỏng phục vụ học tập</strong> về cơ chế chuyển hướng phân giải tên miền
+        (<em>DNS Resolution Redirection</em>). Trang web hoạt động hoàn toàn cục bộ, không thu thập dữ liệu cá nhân.
+      </p>
+    </div>
+
+    <!-- Main Hero Card -->
+    <section class="hero-card">
+      <header class="hero-header">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SIMULATION ACTIVE</span>
+        </div>
+        <div class="shield-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+        </div>
+      </header>
+
+      <h1 class="hero-title">DNS HIJACKING SIMULATION</h1>
+      <p class="hero-subtitle">
+        Minh họa cách hệ điều hành ưu tiên phân giải tên miền cục bộ trước khi gửi truy vấn tới máy chủ DNS bên ngoài.
+      </p>
+
+      <!-- Key Simulation Parameters -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Domain</span>
+          <span class="metric-value mono highlight-cyan">neverssl.com</span>
+          <span class="metric-desc">Tên miền mục tiêu mô phỏng</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Local IP</span>
+          <span class="metric-value mono highlight-emerald">127.0.0.1</span>
+          <span class="metric-desc">Địa chỉ Loopback cục bộ</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Environment</span>
+          <span class="metric-value mono highlight-amber">Localhost</span>
+          <span class="metric-desc">Python HTTP Server (Offline)</span>
+        </div>
+      </div>
+
+      <!-- Flow Diagram -->
+      <div class="flow-panel">
+        <h2 class="section-title">Luồng phân giải tên miền trong bài thực hành</h2>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span class="step-num">01</span>
+            <div class="step-body">
+              <strong>Trình duyệt gửi yêu cầu</strong>
+              <span>Truy cập <code>http://neverssl.com</code></span>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="step-num">02</span>
+            <div class="step-body">
+              <strong>Phân giải cục bộ</strong>
+              <span>Ánh xạ tên miền về <code>127.0.0.1</code></span>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="step-num">03</span>
+            <div class="step-body">
+              <strong>Máy chủ cục bộ phản hồi</strong>
+              <span>Hiển thị trang mô phỏng giáo dục này</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety & Ethics Notice -->
+      <div class="safety-box">
+        <div class="safety-title">Lưu ý an toàn &amp; mục đích sử dụng</div>
+        <ul>
+          <li>Trang web chỉ dùng cho mục đích nghiên cứu, học tập và thực hành môn An toàn thông tin.</li>
+          <li>Không chứa biểu mẫu đăng nhập, không thu thập mật khẩu hay bất kỳ thông tin cá nhân nào.</li>
+          <li>Sau khi hoàn thành bài thực hành, hãy khôi phục cấu hình ánh xạ tên miền thủ công về trạng thái ban đầu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Cybersecurity Educational Demo &bull; DNS Resolution Redirection</span>
+      <span class="mono">Host: 127.0.0.1</span>
+    </footer>
+  </main>
+</body>
+</html>
